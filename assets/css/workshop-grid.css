@@ -28,7 +28,8 @@
     padding: 0;
     position: relative;
     margin-left: 0;
-    flex: 1 1 200px;
+    flex: 0 1 calc(33.33% - 25px);
+    min-width: 200px;
 }
 
 .sas-workshop .sas-workshop-summary-wrap{
@@ -103,8 +104,15 @@
 .cpsc-event-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 1.5em; padding: 14px 20px; background: #f9f6ef; border-radius: 8px; font-size: .95rem; color: #2B2F38; }
 .cpsc-event-meta__item { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 921px) {
-	.sas-workshops.sas-events li.sas-workshop { width: calc(50% - 25px); flex: 1 1 calc(50% - 25px); }
+	.sas-workshops.sas-events li.sas-workshop { width: calc(50% - 25px); flex: 0 1 calc(50% - 25px); }
 }
 @media (max-width: 544px) {
-	.sas-workshops.sas-events li.sas-workshop { width: 100%; flex: 1 1 100%; margin-right: 0; }
+	.sas-workshops.sas-events li.sas-workshop { width: 100%; flex: 0 1 100%; margin-right: 0; }
+}
+
+@media (max-width: 921px) {
+	.sas-workshops.columns-3 li.sas-workshop { width: calc(50% - 25px); flex: 0 1 calc(50% - 25px); }
+}
+@media (max-width: 544px) {
+	.sas-workshops.columns-3 li.sas-workshop { width: 100%; flex: 0 1 100%; margin-right: 0; }
 }
