@@ -190,7 +190,16 @@ class Cpsc_Events {
 		if ( ! is_singular( self::POST_TYPE ) || ! in_the_loop() || ! is_main_query() ) {
 			return $content;
 		}
-		$id       = get_the_ID();
+		$id = get_the_ID();
+
+		// Entries designed with Elementor already show these details in their own layout.
+		if ( class_exists( '\\Elementor\\Plugin' ) ) {
+			$document = \Elementor\Plugin::$instance->documents->get( $id );
+			if ( $document && $document->is_built_with_elementor() ) {
+				return $content;
+			}
+		}
+
 		$dates    = $this->format_dates( $id );
 		$location = get_post_meta( $id, $this->meta['location'], true );
 		$link     = get_post_meta( $id, $this->meta['link'], true );
