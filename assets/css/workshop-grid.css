@@ -92,7 +92,7 @@
     padding: 0;
     font-size: 1em;
 }
-/* ---- Media & Events (v1.1.0) ---- */
+/* ---- Media & Events (v1.0.2) ---- */
 .sas-events .sas-workshop-thumbnail-wrap img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; height: auto; }
 .sas-events-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 2em; }
 .sas-events-chips .sas-chip { padding: 8px 20px; border: 1px solid #d9d9d9; border-radius: 50px; font-size: .85rem; line-height: 1; color: #2B2F38; text-decoration: none; }

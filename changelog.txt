@@ -1,4 +1,4 @@
-= Version 1.1.0 - December 17th, 2026 =
+= Version 1.0.2 - December 17th, 2026 =
 * Added "Media & Events" support: Event Details meta box for the media_event post type (start/end date, location, official link).
 * Added [cpsc_recent_events] shortcode (limit, filter, type, view_all) with a 4:5 card image size.
 * Added filter chips and styles for the events grid and single entries.

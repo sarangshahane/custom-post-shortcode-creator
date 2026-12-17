@@ -3,7 +3,7 @@ Contributors: sarangshahane
 Tags: custom post type, shortcodes, cpt
 Requires at least: 5.4
 Tested up to: 6.8.1
-Stable tag: 1.1.0
+Stable tag: 1.0.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -15,7 +15,7 @@ Create Shortcodes for any custom Post types.
 
 == Changelog ==
 
-= Version 1.1.0 - December 17th, 2026 =
+= Version 1.0.2 - December 17th, 2026 =
 * Added Media & Events (media_event) meta box and [cpsc_recent_events] shortcode.
 * Fixed show_date="false" and escaped shortcode output.
 
