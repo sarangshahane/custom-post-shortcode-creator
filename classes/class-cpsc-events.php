@@ -59,6 +59,57 @@ class Cpsc_Events {
 		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta' ) );
 		add_filter( 'the_content', array( $this, 'prepend_details' ) );
 		add_shortcode( 'cpsc_recent_events', array( $this, 'render_shortcode' ) );
+		add_filter( 'template_include', array( $this, 'load_single_template' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_single_styles' ) );
+	}
+
+	/**
+	 * Use the plugin's single template for every media_event entry,
+	 * unless the theme provides its own single-media_event.php.
+	 *
+	 * @param string $template Template path.
+	 * @return string
+	 */
+	public function load_single_template( $template ) {
+		if ( is_singular( self::POST_TYPE ) && ! locate_template( 'single-' . self::POST_TYPE . '.php' ) ) {
+			return CPSC_DIR . 'templates/single-media-event.php';
+		}
+		return $template;
+	}
+
+	/**
+	 * Styles for the single entry template.
+	 */
+	public function enqueue_single_styles() {
+		if ( is_singular( self::POST_TYPE ) ) {
+			wp_enqueue_style( 'cpsc-event-single', CPSC_URL . 'assets/css/event-single.css', array(), CPSC_VER );
+		}
+	}
+
+	/**
+	 * URL of the Media & Events hub page.
+	 *
+	 * @return string
+	 */
+	public function get_hub_url() {
+		$page = get_page_by_path( 'media-events' );
+		return $page ? get_permalink( $page ) : home_url( '/media-events/' );
+	}
+
+	/**
+	 * Details of an entry for the single template.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array
+	 */
+	public function get_event_info( $post_id ) {
+		$terms = get_the_terms( $post_id, self::TAXONOMY );
+		return array(
+			'dates'    => $this->format_dates( $post_id ),
+			'location' => get_post_meta( $post_id, $this->meta['location'], true ),
+			'link'     => get_post_meta( $post_id, $this->meta['link'], true ),
+			'type'     => ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '',
+		);
 	}
 
 	/**
