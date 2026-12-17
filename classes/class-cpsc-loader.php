@@ -72,7 +72,7 @@ if ( ! class_exists( 'Cpsc_Loader' ) ) {
 			define( 'CPSC_BASE', plugin_basename( CPSC_FILE ) );
 			define( 'CPSC_DIR', plugin_dir_path( CPSC_FILE ) );
 			define( 'CPSC_URL', plugins_url( '/', CPSC_FILE ) );
-			define( 'CPSC_VER', '1.0.1' );
+			define( 'CPSC_VER', '1.0.2' );
 			define( 'CPSC_SLUG', 'custom-post-shortcode-creator' );
 			define( 'CPSC_NAME', 'Custom Post Shortcode Creator' );
 
@@ -108,6 +108,7 @@ if ( ! class_exists( 'Cpsc_Loader' ) ) {
 		public function include_required_files() {
 			require_once CPSC_DIR . 'classes/class-cpsc-shortcodes.php';
 			require_once CPSC_DIR . 'classes/class-cpsc-meta-boxes.php';
+			require_once CPSC_DIR . 'classes/class-cpsc-events.php';
 		}
 
 
