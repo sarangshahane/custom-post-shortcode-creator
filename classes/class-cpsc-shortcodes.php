@@ -59,8 +59,9 @@ class Cpsc_Frontend {
 				'show_date' => true,
 			),
 			$atts,
-			'workshops'
+			'cpsc_upcoming_events'
 		);
+		$atts['show_date'] = filter_var( $atts['show_date'], FILTER_VALIDATE_BOOLEAN );
 
 		// Fetch workshops based on the type
 		$workshops = $this->fetch_upcoming_workshops( $atts );
@@ -83,7 +84,7 @@ class Cpsc_Frontend {
 	 * @return array
 	 */
 	private function fetch_upcoming_workshops( $atts = array() ) {
-		$show_date = wp_unslash( boolval( $atts['show_date'] ) );
+		$show_date = filter_var( $atts['show_date'], FILTER_VALIDATE_BOOLEAN );
 		$type = strtolower( trim( $atts['type'] ) );
 		
 		$today = date( 'Y-m-d' );
@@ -216,28 +217,29 @@ class Cpsc_Frontend {
 	 * @return string
 	 */
 	private function display_combined_items( $items, $atts = array() ) {
-		$show_date = wp_unslash( boolval( $atts['show_date'] ) );
+		$show_date = filter_var( $atts['show_date'], FILTER_VALIDATE_BOOLEAN );
 		$result = '';
 		
 		if ( ! empty( $items ) ) :
 			$result .= '<ul class="sas-workshops columns-3">';
 			foreach ( $items as $item ) :
-				$result .= '<li class="sas-workshop type-' . $item['type'] . '">';
+				$url = esc_url( $item['permalink'] );
+				$result .= '<li class="sas-workshop type-' . esc_attr( $item['type'] ) . '">';
 				$result .= '<div class="sas-workshop-thumbnail-wrap">';
-				$result .= '<a href="' . $item['permalink'] . '" class="sas-workshop-link">' . $item['image'] . '</a>';
+				$result .= '<a href="' . $url . '" class="sas-workshop-link">' . $item['image'] . '</a>';
 				$result .= '</div>';
 				$result .= '<div class="sas-workshop-summary-wrap">';
-				$result .= '<span class="sas-workshop-category">' . $item['category'] . '</span> ';
-				
+				$result .= '<span class="sas-workshop-category">' . esc_html( $item['category'] ) . '</span> ';
+
 				if ( $show_date && ! empty( $item['date'] ) ) :
-					$formatted_date = date('d-M-Y', strtotime($item['date']));
-					$result .= '<span class="sas-workshop__event-date"><span class="dashicons dashicons-calendar-alt"></span>' . $formatted_date . '</span>';
+					$formatted_date = date( 'd-M-Y', strtotime( $item['date'] ) );
+					$result .= '<span class="sas-workshop__event-date"><span class="dashicons dashicons-calendar-alt"></span>' . esc_html( $formatted_date ) . '</span>';
 				endif;
-				
-				$result .= '<a href="' . $item['permalink'] . '" class="sas-workshop__link">';
-				$result .= '<h2 class="sas-workshop__title">' . $item['title'] . '</h2>';
+
+				$result .= '<a href="' . $url . '" class="sas-workshop__link">';
+				$result .= '<h2 class="sas-workshop__title">' . esc_html( $item['title'] ) . '</h2>';
 				$result .= '</a>';
-				$result .= '<a href="' . $item['permalink'] . '" class="sas-workshop__button">Read More</a>';
+				$result .= '<a href="' . $url . '" class="sas-workshop__button">Read More</a>';
 				$result .= '</div>';
 				$result .= '</li>';
 			endforeach;
@@ -255,6 +257,7 @@ class Cpsc_Frontend {
 	 */
 	public function load_shortcode_scripts() {
 
+		wp_enqueue_style( 'dashicons' );
 		wp_enqueue_style( 'cpsc-shortcode', CPSC_URL . 'assets/css/workshop-grid.css', array(), CPSC_VER );
 	}
 }
