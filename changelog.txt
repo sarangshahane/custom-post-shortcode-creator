@@ -1,7 +1,6 @@
 = Version 1.1.0 - December 17th, 2026 =
 * Added "Media & Events" support: Event Details meta box for the media_event post type (start/end date, location, official link).
 * Added [cpsc_recent_events] shortcode (limit, filter, type, view_all) with a 4:5 card image size.
-* Added a single-entry template for all Media & Events posts (hero, facts, intro, gallery, closing band) with bundled Cormorant Garamond font (SIL OFL).
 * Added filter chips and styles for the events grid and single entries.
 * Fixed show_date="false" still showing dates in [cpsc_upcoming_events].
 * Escaped titles, links and labels in the [cpsc_upcoming_events] output.
