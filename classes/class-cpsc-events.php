@@ -77,7 +77,7 @@ class Cpsc_Events {
 			__( 'Event Details', 'custom-post-shortcode-creator' ),
 			array( $this, 'render_meta_box' ),
 			self::POST_TYPE,
-			'normal',
+			'side',
 			'default'
 		);
 	}
@@ -95,22 +95,22 @@ class Cpsc_Events {
 		$location = get_post_meta( $post->ID, $this->meta['location'], true );
 		$link     = get_post_meta( $post->ID, $this->meta['link'], true );
 		?>
-		<div class="cpsc-meta-fields">
-			<div class="cpsc-field-group">
-				<label for="<?php echo esc_attr( $this->meta['start'] ); ?>"><?php esc_html_e( 'Event Start Date', 'custom-post-shortcode-creator' ); ?></label>
-				<input type="date" id="<?php echo esc_attr( $this->meta['start'] ); ?>" name="<?php echo esc_attr( $this->meta['start'] ); ?>" value="<?php echo esc_attr( $start ); ?>" class="regular-text" required />
+		<div class="cpsc-meta-fields cpsc-meta-fields--side">
+			<div class="cpsc-field-group" style="margin-bottom:12px;">
+				<label for="<?php echo esc_attr( $this->meta['start'] ); ?>" style="display:block;font-weight:600;margin-bottom:4px;"><?php esc_html_e( 'Event Start Date', 'custom-post-shortcode-creator' ); ?></label>
+				<input type="date" id="<?php echo esc_attr( $this->meta['start'] ); ?>" name="<?php echo esc_attr( $this->meta['start'] ); ?>" value="<?php echo esc_attr( $start ); ?>" class="widefat" required />
 			</div>
-			<div class="cpsc-field-group">
-				<label for="<?php echo esc_attr( $this->meta['end'] ); ?>"><?php esc_html_e( 'Event End Date (optional, for multi-day events)', 'custom-post-shortcode-creator' ); ?></label>
-				<input type="date" id="<?php echo esc_attr( $this->meta['end'] ); ?>" name="<?php echo esc_attr( $this->meta['end'] ); ?>" value="<?php echo esc_attr( $end ); ?>" class="regular-text" />
+			<div class="cpsc-field-group" style="margin-bottom:12px;">
+				<label for="<?php echo esc_attr( $this->meta['end'] ); ?>" style="display:block;font-weight:600;margin-bottom:4px;"><?php esc_html_e( 'Event End Date (optional)', 'custom-post-shortcode-creator' ); ?></label>
+				<input type="date" id="<?php echo esc_attr( $this->meta['end'] ); ?>" name="<?php echo esc_attr( $this->meta['end'] ); ?>" value="<?php echo esc_attr( $end ); ?>" class="widefat" />
 			</div>
-			<div class="cpsc-field-group">
-				<label for="<?php echo esc_attr( $this->meta['location'] ); ?>"><?php esc_html_e( 'Location', 'custom-post-shortcode-creator' ); ?></label>
-				<input type="text" id="<?php echo esc_attr( $this->meta['location'] ); ?>" name="<?php echo esc_attr( $this->meta['location'] ); ?>" value="<?php echo esc_attr( $location ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'City, Country', 'custom-post-shortcode-creator' ); ?>" />
+			<div class="cpsc-field-group" style="margin-bottom:12px;">
+				<label for="<?php echo esc_attr( $this->meta['location'] ); ?>" style="display:block;font-weight:600;margin-bottom:4px;"><?php esc_html_e( 'Location', 'custom-post-shortcode-creator' ); ?></label>
+				<input type="text" id="<?php echo esc_attr( $this->meta['location'] ); ?>" name="<?php echo esc_attr( $this->meta['location'] ); ?>" value="<?php echo esc_attr( $location ); ?>" class="widefat" placeholder="<?php esc_attr_e( 'City, Country', 'custom-post-shortcode-creator' ); ?>" />
 			</div>
-			<div class="cpsc-field-group">
-				<label for="<?php echo esc_attr( $this->meta['link'] ); ?>"><?php esc_html_e( 'Official Event Link (optional)', 'custom-post-shortcode-creator' ); ?></label>
-				<input type="url" id="<?php echo esc_attr( $this->meta['link'] ); ?>" name="<?php echo esc_attr( $this->meta['link'] ); ?>" value="<?php echo esc_attr( $link ); ?>" class="regular-text" placeholder="https://" />
+			<div class="cpsc-field-group" style="margin-bottom:12px;">
+				<label for="<?php echo esc_attr( $this->meta['link'] ); ?>" style="display:block;font-weight:600;margin-bottom:4px;"><?php esc_html_e( 'Official Event Link (optional)', 'custom-post-shortcode-creator' ); ?></label>
+				<input type="url" id="<?php echo esc_attr( $this->meta['link'] ); ?>" name="<?php echo esc_attr( $this->meta['link'] ); ?>" value="<?php echo esc_attr( $link ); ?>" class="widefat" placeholder="https://" />
 			</div>
 		</div>
 		<?php
