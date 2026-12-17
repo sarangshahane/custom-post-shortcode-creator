@@ -56,6 +56,8 @@ class Cpsc_Events {
 	public function __construct() {
 		add_action( 'init', array( $this, 'add_image_size' ) );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
+		// Always show Event Details in the sidebar, even if an editor's saved box order moved it.
+		add_filter( 'get_user_option_meta-box-order_' . self::POST_TYPE, '__return_false' );
 		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta' ) );
 		add_filter( 'the_content', array( $this, 'prepend_details' ) );
 		add_shortcode( 'cpsc_recent_events', array( $this, 'render_shortcode' ) );
